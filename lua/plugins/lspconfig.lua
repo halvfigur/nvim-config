@@ -1,6 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-	ensure_installed = { "lua_ls", "tsserver", "bashls", "eslint" },
+	ensure_installed = { "clangd", "lua_ls", "ts_ls", "bashls", "eslint", "pyright" },
 })
 require("mason-lspconfig").setup_handlers({
 	function(server_name)
@@ -13,8 +13,9 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protoc
 
 -- Setup language servers
 local servers = {
+	"clangd",
 	"lua_ls",
-	"tsserver",
+	"ts_ls",
 	"bashls",
 	"pyright",
 }
