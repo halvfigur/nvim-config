@@ -26,4 +26,15 @@ for _, lsp in ipairs(servers) do
 	})
 end
 
+-- Arduino specific setup
+nvim_lsp.arduino_language_server.setup({
+    cmd = {
+        "arduino-language-server",
+        "-clangd",      "/usr/bin/clangd",
+        "-cli",         "/home/alex/bin/arduino-cli",
+        "-cli-config",  "/home/alex/.arduino15/rarduino-cli.yaml",
+        "-fqbn",  "arduino:avr:uno"
+    }
+})
+
 nvim_lsp.eslint.setup({})
