@@ -1,7 +1,6 @@
 require("nvim-treesitter.configs").setup({
 	ensure_installed = {
 		"c",
-		"cmake",
 		"typescript",
 		"tsx",
 		"graphql",

@@ -1,21 +1,18 @@
--- Function to ensure lazy.nvim is installed
-local ensure_lazy_installed = function()
-	local lazy_path = vim.fn.stdpath("data") .. "/site/pack/packer/start/lazy.nvim"
-	if not vim.loop.fs_stat(lazy_path) then
-		vim.fn.system({
-			"git",
-			"clone",
-			"--depth",
-			"1",
-			"https://github.com/folke/lazy.nvim",
-			lazy_path,
-		})
-		vim.cmd([[packadd lazy.nvim]])
-	end
+local lazypath = vim.fn.stdpath("data") .. "/site/pack/packer/start/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+  if vim.v.shell_error ~= 0 then
+    vim.api.nvim_echo({
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
+    }, true, {})
+    vim.fn.getchar()
+    os.exit(1)
+  end
 end
-
--- Ensure lazy.nvim is installed
-ensure_lazy_installed()
+vim.opt.rtp:prepend(lazypath)
 
 -- Load settings
 require("settings.options")

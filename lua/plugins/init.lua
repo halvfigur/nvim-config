@@ -1,33 +1,54 @@
 -- Ensure lazy.nvim is loaded
 vim.cmd([[packadd lazy.nvim]])
-local utils = require("utils")
 
 -- Setup lazy.nvim
 require("lazy").setup({
 	-- Coding
 	{
 		"nvim-treesitter/nvim-treesitter",
-		run = ":TSUpdate",
-		config = function()
-			require("plugins.treesitter")
-		end,
+		build = ":TSUpdate",
+    lazy = false,
+		--config = function()
+		--	require("plugins.treesitter")
+		--end,
+    config = function()
+      require("nvim-treesitter").setup({
+        ensure_installed = {
+          "c",
+          "typescript",
+          "tsx",
+          "graphql",
+          "bash",
+          "lua",
+          "python",
+          "go",
+        },
+        highlight = {
+          enable = true,
+          additional_vim_regex_highlighting = false,
+        },
+        indent = {
+          enable = true,
+        },
+      })
+    end
 	},
-	{
-		"CopilotC-Nvim/CopilotChat.nvim",
+	-- {
+	-- 	"CopilotC-Nvim/CopilotChat.nvim",
 
-		branch = "main",
-		event = "BufWinEnter",
-		dependencies = {
-			"zbirenbaum/copilot.lua",
-			"nvim-lua/plenary.nvim",
-		},
-		opts = {
-			debug = false,
-		},
-		config = function()
-			require("plugins.copilot")
-		end,
-	},
+	-- 	branch = "main",
+	-- 	event = "BufWinEnter",
+	-- 	dependencies = {
+	-- 		"zbirenbaum/copilot.lua",
+	-- 		"nvim-lua/plenary.nvim",
+	-- 	},
+	-- 	opts = {
+	-- 		debug = false,
+	-- 	},
+	-- 	config = function()
+	-- 		require("plugins.copilot")
+	-- 	end,
+	-- },
 	{
 		"hrsh7th/nvim-cmp",
 		dependencies = {
