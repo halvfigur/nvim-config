@@ -1,6 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-	ensure_installed = { "clangd", "lua_ls", "ts_ls", "bashls", "eslint", "pyright", "gopls" },
+	ensure_installed = { "clangd", "lua_ls", "ts_ls", "bashls", "eslint", "pyright", "gopls", "jdtls" },
 })
 
 -- local nvim_lsp = require("lspconfig")
@@ -15,6 +15,7 @@ local servers = {
 	"bashls",
 	"pyright",
 	"gopls",
+  "jdtls",
 }
 
 -- for _, lsp in ipairs(servers) do

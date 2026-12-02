@@ -22,6 +22,7 @@ require("lazy").setup({
           "lua",
           "python",
           "go",
+          "java",
         },
         highlight = {
           enable = true,
@@ -33,6 +34,13 @@ require("lazy").setup({
       })
     end
 	},
+  {
+    'nvim-java/nvim-java',
+    config = function()
+      require('java').setup()
+      vim.lsp.enable('jdtls')
+    end,
+  },
 	-- {
 	-- 	"CopilotC-Nvim/CopilotChat.nvim",
 
