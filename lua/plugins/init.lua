@@ -7,40 +7,46 @@ require("lazy").setup({
 	{
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
-    lazy = false,
-		--config = function()
-		--	require("plugins.treesitter")
-		--end,
-    config = function()
-      require("nvim-treesitter").setup({
-        ensure_installed = {
-          "c",
-          "typescript",
-          "tsx",
-          "graphql",
-          "bash",
-          "lua",
-          "python",
-          "go",
-          "java",
-        },
-        highlight = {
-          enable = true,
-          additional_vim_regex_highlighting = false,
-        },
-        indent = {
-          enable = true,
-        },
-      })
-    end
+		lazy = false,
+		config = function()
+			require("nvim-treesitter").setup({
+				ensure_installed = {
+					"c",
+					"typescript",
+					"tsx",
+					"graphql",
+					"bash",
+					"lua",
+					"python",
+					"go",
+					"java",
+				},
+				highlight = {
+					enable = true,
+					additional_vim_regex_highlighting = false,
+				},
+				indent = {
+					enable = true,
+				},
+			})
+		end,
 	},
-  {
-    'nvim-java/nvim-java',
-    config = function()
-      require('java').setup()
-      vim.lsp.enable('jdtls')
-    end,
-  },
+	{
+		"nvim-java/nvim-java",
+		config = function()
+			require("plugins.java")
+		end,
+	},
+	{
+		"rcarriga/nvim-dap-ui",
+		dependencies = {
+			"mfussenegger/nvim-dap",
+			"nvim-neotest/nvim-nio",
+		},
+		config = function()
+			require("plugins.dapui")
+		end,
+	},
 	-- {
 	-- 	"CopilotC-Nvim/CopilotChat.nvim",
 
@@ -83,9 +89,10 @@ require("lazy").setup({
 		end,
 	},
 	{
-		"mhartington/formatter.nvim",
+		"stevearc/conform.nvim",
+		opts = {},
 		config = function()
-			require("plugins.formatter")
+			require("plugins.conform")
 		end,
 	},
 	{
@@ -166,5 +173,4 @@ require("lazy").setup({
 			vim.cmd([[colorscheme tokyonight-night]])
 		end,
 	},
-
 })
